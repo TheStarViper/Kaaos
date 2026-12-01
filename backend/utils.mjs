@@ -14,6 +14,7 @@ export const linearToSRgb = (v) => {
 };
 
 export const pack = (r, g, b) => (255 << 24) | (b << 16) | (g << 8) | r;
+export const toHex = (n) => Math.round(n).toString(16).padStart(2, "0");
 
 export function mulberry32(seed) {
 	let a = seed >>> 0;

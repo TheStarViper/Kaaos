@@ -23,7 +23,7 @@ Kaleidoscope - a ton of customization
 plasma fractal / plasma fractal blurred
 bi-linear gradient
 auto generate
-
+4 point gradient have increase size
 
 docs:
 
