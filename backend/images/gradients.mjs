@@ -69,6 +69,8 @@ export async function renderBasicPng({width, height, kind, colors, points,stops,
 		drawFourPoint(ctx, width, height, points);
 	} else {
 		let fill;
+		const addStops = (gradient) => colorStops.forEach((s) => gradient.addColorStop(clamp01(s.pos), s.color));
+
 		if (kind === "solid") {
 			fill = c1;
 		} else if (kind === "hgradient") {

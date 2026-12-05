@@ -59,7 +59,7 @@ export function initGradientBarEditor({root}){
     }
 
     function removeStop(stop){
-        if (stop.length <= MIN_STOPS){
+        if (stops.length <= MIN_STOPS){
             return;
         }
 
@@ -116,7 +116,7 @@ export function initGradientBarEditor({root}){
             drag = {
                 startX: e.clientX,
                 startY: e.clientY,
-                offX: r.left*stop.pos*r.width-e.clientX,
+                offX: (r.left+stop.pos*r.width)-e.clientX,
                 moved: false,
                 removing: false,
             };
@@ -208,7 +208,7 @@ export function initGradientBarEditor({root}){
     bar.addEventListener("click",(e)=>{
         const r = bar.getBoundingClientRect();
         const x = e.clientX - r.left;
-        if (stops.some((s)=> Math.abs(s.pos*r.width-w)<MARKER_WIDTH/2)){
+        if (stops.some((s)=> Math.abs(s.pos*r.width-x)<MARKER_WIDTH/2)){
             return;
         }
 

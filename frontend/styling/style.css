@@ -943,7 +943,7 @@ a.btn {
 	background: linear-gradient(
 		to right,
 		transparent,
-		var(--picker-color, #f77fe9)
+		var(--picker-color, --accent)
 	);
 }
 
@@ -1175,4 +1175,96 @@ a.btn {
 	.options-split:has(.fp-editor:not([hidden])) .options-side {
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 	}
+}
+
+.gs-editor{
+	display: grid;
+	gap: 10px;
+}
+
+.gs-track{
+	position: relative;
+	height: 30px;
+	margin: 0 14px 46px;
+}
+
+.gs-bar{
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background-color: var(--surface-2);
+	background-image: linear-gradient(to right, #f77f39, #2f7fe0);
+	cursor: copy;
+}
+
+.gs-stop-wrap{
+	position: absolute;
+	top: 100%;
+	width: 0;
+	height: 0;
+}
+
+.gs-stop{
+	position:absolute;
+	left: -12px;
+	top: -6px;
+	width: 24px;
+	height: 30px;
+	padding: 0;
+	border: 3px solid #fff;
+	border-radius: 8px;
+	background: var(--stop,--accent);
+	box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 3px 10px rgba(0,0,0,0.3);
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.gs-stop::before{
+	content: "";
+	position:absolute;
+	left: 50%;
+	top: -8px;
+	width: 10px;
+	height: 10px;
+	background: var(--stop,--accent);
+	border-left: 3px solid #fff;
+	border-top: 3px solid #fff;
+	border-radius: 2px;
+	transform: translateX(-50%) rotate(45deg);
+}
+
+.gs-stop:hover {
+	transform: translateY(2px);
+}
+
+.gs-stop.is-dragging{
+	transform: scale(1.1);
+	cursor: grabbing;
+	transition: none;
+}
+
+.gs-stop.is-removing{
+	transform: scale(.8);
+	opacity: 0.35;
+}
+
+.gs-stop:focus-visible{
+	outline: 2px solid var(--accent-strong);
+	outline-offset: 3px;
+}
+
+.gs-check{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 0.95rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.gs-check input{
+	accent-color: var(--accent-strong);
 }
