@@ -166,6 +166,64 @@ export function initGradientBarEditor({root}){
         marker.addEventListener("pointerup",endDrag);
         marker.addEventListener("pointercancel",endDrag);
 
-        
+        marker.addEventListener("click",(e)=>{
+            e.stopPropagation();
+            if (swallowClick){
+                swallowClick = false;
+                return;
+            }
+            picker.togglePopover?.();
+        });
+
+        marker.addEventListener("keydown",(e)=>{
+            if (e.key==="Delete"||e.key==="Backspace"){
+                e.preventDefault();
+                removeStop(stop);
+                return;
+            }
+
+            const step = e.shiftKey ? 0.05 : 0.01;
+            const delta = {ArrowLeft: -step, ArrowRight: step, ArrowDown: -step, ArrowUp: step}[e.key];
+            if (delta ===undefined){
+                return;
+            }
+
+            e.preventDefault();
+            stop.pos = clamp(stop.pos + delta,0,1);
+            place();
+            publish();
+        });
+
+        wrap.append(marker,picker);
+        track.append(wrap);
+        place();
     }
+
+    function rebuild(){
+        track.querySelectorAll(".gs-stop-wrap").forEach((el)=>el.remove());
+        stops.forEach(createMarker);
+        publish();
+    }
+
+    bar.addEventListener("click",(e)=>{
+        const r = bar.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        if (stops.some((s)=> Math.abs(s.pos*r.width-w)<MARKER_WIDTH/2)){
+            return;
+        }
+
+        const pos = clamp(x/r.width,0,1);
+        stops.push({id: nextId++,pos,color: colorAt(pos)});
+        rebuild();
+    });
+
+    if (mirrorInput){
+        mirrorInput.addEventListener("change",publish);
+    }
+    rebuild();
+
+    return{
+        getStops: ()=> sorted().map(({pos,color})=>({pos,color})),
+        getMirror: ()=> !!(mirrorInput&&mirrorInput.checked),
+    };
 }
