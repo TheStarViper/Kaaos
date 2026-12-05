@@ -1176,19 +1176,18 @@ a.btn {
 		grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
 	}
 }
-
-.gs-editor{
+.gs-editor {
 	display: grid;
 	gap: 10px;
 }
 
-.gs-track{
+.gs-track {
 	position: relative;
 	height: 30px;
 	margin: 0 14px 46px;
 }
 
-.gs-bar{
+.gs-bar {
 	position: absolute;
 	inset: 0;
 	border: 1px solid var(--border);
@@ -1196,17 +1195,19 @@ a.btn {
 	background-color: var(--surface-2);
 	background-image: linear-gradient(to right, #f77f39, #2f7fe0);
 	cursor: copy;
+	touch-action: none;
+	user-select: none;
 }
 
-.gs-stop-wrap{
+.gs-stop-wrap {
 	position: absolute;
 	top: 100%;
 	width: 0;
 	height: 0;
 }
 
-.gs-stop{
-	position:absolute;
+.gs-stop {
+	position: absolute;
 	left: -12px;
 	top: -6px;
 	width: 24px;
@@ -1214,22 +1215,26 @@ a.btn {
 	padding: 0;
 	border: 3px solid #fff;
 	border-radius: 8px;
-	background: var(--stop,--accent);
-	box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 3px 10px rgba(0,0,0,0.3);
+	background: var(--stop, var(--accent));
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.35),
+		0 3px 10px rgba(0, 0, 0, 0.3);
 	cursor: grab;
 	touch-action: none;
 	user-select: none;
-	transition: transform 0.12s ease, opacity 0.12s ease;
+	transition:
+		transform 0.12s ease,
+		opacity 0.12s ease;
 }
 
-.gs-stop::before{
+.gs-stop::before {
 	content: "";
-	position:absolute;
+	position: absolute;
 	left: 50%;
 	top: -8px;
 	width: 10px;
 	height: 10px;
-	background: var(--stop,--accent);
+	background: var(--stop, var(--accent));
 	border-left: 3px solid #fff;
 	border-top: 3px solid #fff;
 	border-radius: 2px;
@@ -1240,23 +1245,38 @@ a.btn {
 	transform: translateY(2px);
 }
 
-.gs-stop.is-dragging{
+.gs-stop.is-new {
+	animation: gs-pop 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes gs-pop {
+	from {
+		transform: translateY(-10px) scale(0.5);
+		opacity: 0;
+	}
+	to {
+		transform: none;
+		opacity: 1;
+	}
+}
+
+.gs-stop.is-dragging {
 	transform: scale(1.1);
 	cursor: grabbing;
 	transition: none;
 }
 
-.gs-stop.is-removing{
-	transform: scale(.8);
+.gs-stop.is-removing {
+	transform: scale(0.8);
 	opacity: 0.35;
 }
 
-.gs-stop:focus-visible{
+.gs-stop:focus-visible {
 	outline: 2px solid var(--accent-strong);
 	outline-offset: 3px;
 }
 
-.gs-check{
+.gs-check {
 	display: flex;
 	align-items: center;
 	gap: 10px;
@@ -1265,29 +1285,46 @@ a.btn {
 	cursor: pointer;
 }
 
-.gs-check input{
+.gs-check input {
 	accent-color: var(--accent-strong);
 }
 
-.gs-hover-line{
-	position:absolute;
-	top:-4px;
+.gs-hover-line {
+	position: absolute;
+	top: -4px;
 	bottom: -4px;
-	width: 5px;
+	width: 3px;
 	background: #fff;
-	box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3);
-	transform: translateX(-50%);
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.4),
+		0 2px 6px rgba(0, 0, 0, 0.3);
+	transform: translateX(-50%) scaleY(0.6);
+	opacity: 0;
 	pointer-events: none;
-	display: none;
 	z-index: 5;
 	border-radius: var(--radius-md);
+	transition:
+		opacity 0.12s ease,
+		transform 0.12s ease;
 }
 
-.fade-element {
-    opacity: 0;
-    transition: opacity 0.5s ease-in-out; /* Adjust 0.5s to make it faster or slower */
+.gs-hover-line.is-visible {
+	opacity: 1;
+	transform: translateX(-50%) scaleY(1);
 }
 
-.fade-element.is-visible {
-    opacity: 1;
+.gs-hover-line::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 6px);
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: var(--hover-color, #fff);
+	border: 2px solid #fff;
+	box-shadow:
+		0 0 0 1px rgba(0, 0, 0, 0.35),
+		0 2px 6px rgba(0, 0, 0, 0.3);
+	transform: translateX(-50%);
 }

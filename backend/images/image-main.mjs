@@ -2,7 +2,7 @@ import {renderTopoPng} from "./topo.mjs";
 import {renderCheckerPng} from "./checker.mjs";
 import {renderNoisePng} from "./noise.mjs";
 import {renderBasicPng} from "./gradients.mjs";
-import { initGradientBarEditor } from "./gradient-bar.mjs";
+import {initGradientBarEditor} from "./gradient-bar.mjs";
 import {initFourPointEditor} from "./fourpoint.mjs";
 
 const $ = (id) => document.getElementById(id);

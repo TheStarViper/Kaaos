@@ -1,7 +1,7 @@
 import {hexToRgb, pack, sRgbToLinear, linearToSRgb} from "../utils.mjs";
 
-const sortedStops = (stops)=>[...stops].sort((a,b)=>a.pos-b.pos);
-const clamp01 = (v) =>Math.min(1,Math.max(0,v));
+const sortedStops = (stops) => [...stops].sort((a, b) => a.pos - b.pos);
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
 export function drawFourPoint(ctx, width, height, points) {
 	const image = ctx.createImageData(width, height);
@@ -48,9 +48,23 @@ export function drawFourPoint(ctx, width, height, points) {
 	ctx.putImageData(image, 0, 0);
 }
 
-export async function renderBasicPng({width, height, kind, colors, points,stops,mirror}) {
+export async function renderBasicPng({
+	width,
+	height,
+	kind,
+	colors,
+	points,
+	stops,
+	mirror,
+}) {
 	const [c1, c2] = colors;
-	const colorStops = stops&&stops.length>=2?sortedStops(stops) : [{pos:0,color:c1},{pos:1,color:c2}];
+	const colorStops =
+		stops && stops.length >= 2
+			? sortedStops(stops)
+			: [
+					{pos: 0, color: c1},
+					{pos: 1, color: c2},
+				];
 
 	const canvas = document.createElement("canvas");
 	canvas.width = width;
@@ -69,7 +83,8 @@ export async function renderBasicPng({width, height, kind, colors, points,stops,
 		drawFourPoint(ctx, width, height, points);
 	} else {
 		let fill;
-		const addStops = (gradient) => colorStops.forEach((s) => gradient.addColorStop(clamp01(s.pos), s.color));
+		const addStops = (gradient) =>
+			colorStops.forEach((s) => gradient.addColorStop(clamp01(s.pos), s.color));
 
 		if (kind === "solid") {
 			fill = c1;
@@ -97,8 +112,12 @@ export async function renderBasicPng({width, height, kind, colors, points,stops,
 
 			fill = ctx.createConicGradient(-Math.PI / 2, width / 2, height / 2);
 			if (mirror) {
-				colorStops.forEach((s) => fill.addColorStop(clamp01(s.pos / 2), s.color));
-				[...colorStops].reverse().forEach((s) => fill.addColorStop(clamp01(1 - s.pos / 2), s.color));
+				colorStops.forEach((s) =>
+					fill.addColorStop(clamp01(s.pos / 2), s.color),
+				);
+				[...colorStops]
+					.reverse()
+					.forEach((s) => fill.addColorStop(clamp01(1 - s.pos / 2), s.color));
 			} else {
 				addStops(fill);
 			}
