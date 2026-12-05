@@ -1,5 +1,8 @@
 import {hexToRgb, pack, sRgbToLinear, linearToSRgb} from "../utils.mjs";
 
+const sortedStops = (stops)=>[...stops].sort((a,b)=>a.pos-b.pos);
+const clamp01 = (v) =>Math.min(1,Math.max(0,v));
+
 export function drawFourPoint(ctx, width, height, points) {
 	const image = ctx.createImageData(width, height);
 	const px = new Uint32Array(image.data.buffer);
@@ -45,8 +48,10 @@ export function drawFourPoint(ctx, width, height, points) {
 	ctx.putImageData(image, 0, 0);
 }
 
-export async function renderBasicPng({width, height, kind, colors, points}) {
+export async function renderBasicPng({width, height, kind, colors, points,stops,mirror}) {
 	const [c1, c2] = colors;
+	const colorStops = stops&&stops.length>=2?sortedStops(stops) : [{pos:0,color:c1},{pos:1,color:c2}];
+
 	const canvas = document.createElement("canvas");
 	canvas.width = width;
 	canvas.height = height;
@@ -68,12 +73,10 @@ export async function renderBasicPng({width, height, kind, colors, points}) {
 			fill = c1;
 		} else if (kind === "hgradient") {
 			fill = ctx.createLinearGradient(0, 0, width, 0);
-			fill.addColorStop(0, c1);
-			fill.addColorStop(1, c2);
+			addStops(fill);
 		} else if (kind === "vgradient") {
 			fill = ctx.createLinearGradient(0, 0, 0, height);
-			fill.addColorStop(0, c1);
-			fill.addColorStop(1, c2);
+			addStops(fill);
 		} else if (kind === "radial") {
 			const r = Math.hypot(width, height) / 2;
 			fill = ctx.createRadialGradient(
@@ -84,17 +87,19 @@ export async function renderBasicPng({width, height, kind, colors, points}) {
 				height / 2,
 				r,
 			);
-			fill.addColorStop(0, c1);
-			fill.addColorStop(1, c2);
+			addStops(fill);
 		} else if (kind === "conic") {
 			if (!ctx.createConicGradient) {
 				throw new Error("Conic gradients need a more modern browser");
 			}
 
 			fill = ctx.createConicGradient(-Math.PI / 2, width / 2, height / 2);
-			fill.addColorStop(0, c1);
-			fill.addColorStop(0.5, c2);
-			fill.addColorStop(1, c1);
+			if (mirror) {
+				colorStops.forEach((s) => fill.addColorStop(clamp01(s.pos / 2), s.color));
+				[...colorStops].reverse().forEach((s) => fill.addColorStop(clamp01(1 - s.pos / 2), s.color));
+			} else {
+				addStops(fill);
+			}
 		} else {
 			throw new Error(`Unknown fill: ${kind}`);
 		}
