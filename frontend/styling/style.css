@@ -1268,3 +1268,26 @@ a.btn {
 .gs-check input{
 	accent-color: var(--accent-strong);
 }
+
+.gs-hover-line{
+	position:absolute;
+	top:-4px;
+	bottom: -4px;
+	width: 5px;
+	background: #fff;
+	box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 2px 6px rgba(0,0,0,0.3);
+	transform: translateX(-50%);
+	pointer-events: none;
+	display: none;
+	z-index: 5;
+	border-radius: var(--radius-md);
+}
+
+.fade-element {
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out; /* Adjust 0.5s to make it faster or slower */
+}
+
+.fade-element.is-visible {
+    opacity: 1;
+}

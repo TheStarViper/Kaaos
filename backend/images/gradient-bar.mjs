@@ -16,6 +16,9 @@ export function initGradientBarEditor({root}){
     const track = root.querySelector(".gs-track");
     const bar = root.querySelector(".gs-bar");
     const mirrorInput = root.querySelector("#gs-mirror");
+    const hoverLine = document.createElement("div");
+    hoverLine.className = "gs-hover-line";
+    track.append(hoverLine);
 
     let nextId = 1;
     let stops = DEFAULT_STOPS.map((s)=>({...s,id:nextId++}));
@@ -201,9 +204,29 @@ export function initGradientBarEditor({root}){
 
     function rebuild(){
         track.querySelectorAll(".gs-stop-wrap").forEach((el)=>el.remove());
+        track.append(hoverLine);
         stops.forEach(createMarker);
         publish();
     }
+
+    bar.addEventListener("pointermove",(e)=>{
+        const r = bar.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const tooClose = stops.some((s)=>Math.abs(s.pos*r.width-x)<MARKER_WIDTH/2);
+
+        if (tooClose){
+            hoverLine.style.display = "none";
+            return;
+        }
+        const pos = clamp(x/r.width,0,1);
+        hoverLine.style.display = "block";
+        hoverLine.style.left = pct(pos);
+        hoverLine.style.setProperty("--hover-color",colorAt(pos));
+    });
+
+    bar.addEventListener("pointerleave",()=>{
+        hoverLine.style.display = "none";
+    });
 
     bar.addEventListener("click",(e)=>{
         const r = bar.getBoundingClientRect();
