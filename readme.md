@@ -9,21 +9,36 @@ Kaaos is a program made to solve the problem of developers not having files to u
 idk add some more stuff to readme later this is fine for now also those sentences above are lies lmao i dont got jack impletemented except frontend
 
 todo:
-make custom dropdown component cuz it look out of place
 rip the universal error handling from hanova and put the errors in the default html alerts
-for conic,radial,and the linear gradients add a bar editor for the gradient and add more colors etc
-gradient softness slider
 polka dots: size / size variance / frequency
 triangles,checker,hexagon,other tiling
+Truchet tiles
+penrose tiling
+fish scales
+circuit board
+matrix rain
+nebula
+starfield
 voronoi
 glitch / scanlines / chromatic abberation (input an image)
 like 10 fractal variants
 wax swirls
 Kaleidoscope - a ton of customization
 plasma fractal / plasma fractal blurred
-bi-linear gradient
 auto generate
-4 point gradient have increase size
+
+gradient:
+4 point gradient have increase size of points
+bi-linear gradient
+gradient softness slider
+spiral gradient
+mesh gradient
+dither gradient
+duotone gradient
+
+checkerboard:
+Gingham
+Tartan
 
 docs:
 
