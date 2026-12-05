@@ -10,6 +10,7 @@ const DRAG_THRESHOLD = 4;
 const MARKER_WIDTH = 24;
 const REMOVE_DISTANCE = 40;
 const HOVER_DELETE_DELAY = 700; //700ms
+const MARKER_GAP = 10;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const closeOpenPicker = () =>
@@ -75,7 +76,7 @@ export function initGradientBarEditor({root}) {
 	}
 
 	function isNearStop(x, width) {
-		return stops.some((s) => Math.abs(s.pos * width - x) < MARKER_WIDTH / 2);
+		return stops.some((s) => Math.abs(s.pos * width - x) < MARKER_WIDTH / 2 + MARKER_GAP);
 	}
 
 	function createMarker(stop, {isNew = false} = {}) {
@@ -239,7 +240,7 @@ export function initGradientBarEditor({root}) {
 		del.type = "button";
 		del.className = "gs-delete";
 		del.tabIndex = -1;
-		del.setAttribute("aria-label", "Delete Color Node");
+		del.setAttribute("aria-label", "Delete color stop");
 		del.textContent = "x";
 
 		let hoverTimer = null;
@@ -248,8 +249,24 @@ export function initGradientBarEditor({root}) {
 			wrap.classList.remove("show-delete");
 		};
 
-        
+		wrap.addEventListener("pointerenter", (e) => {
+			if (e.pointerType === "touch") return;
+			clearTimeout(hoverTimer);
+			hoverTimer = setTimeout(() => {
+				if (stops.length > MIN_STOPS && !drag)
+					wrap.classList.add("show-delete");
+			}, HOVER_DELETE_DELAY);
+		});
+		wrap.addEventListener("pointerleave", hideDelete);
+		marker.addEventListener("pointerdown", hideDelete);
 
+		del.addEventListener("pointerdown", (e) => e.stopPropagation());
+		del.addEventListener("click", (e) => {
+			e.stopPropagation();
+			removeStop(stop);
+		});
+
+		wrap.append(marker, del, picker);
 		track.append(wrap);
 		wraps.set(stop, wrap);
 		place();

@@ -1328,3 +1328,58 @@ a.btn {
 		0 2px 6px rgba(0, 0, 0, 0.3);
 	transform: translateX(-50%);
 }
+
+.gs-delete{
+	position: absolute;
+	left: -12px;
+	top: -6px;
+	width: 24px;
+	height: 30px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: #fff;
+	font-size: 20px;
+	line-height: 1;
+	font-weight: 700;
+	cursor: pointer;
+	z-index: 6;
+	opacity: 0;
+	transform: scale(0.6);
+	pointer-events: none;
+	transition: opacity 0.15s ease, transform 0.15s cubic-bezier(.3, 1.6, .5, 1);
+}
+
+.gs-stop-wrap.show-delete .gs-delete{
+	opacity: 1;
+	transform: translateY(2px) scale(1);
+	pointer-events: auto;
+}
+
+.gs-stop-wrap.show-delete .gs-stop,
+.gs-stop-wrap.show-delete .gs-stop::before{
+	background: #e5484d;
+}
+
+.gs-stop-wrap.show-delete .gs-stop{
+	transform: translateY(2px);
+}
+
+.gs-stop-wrap.show-delete .gs-stop::before{
+	translate: -50% 0;
+	transform: rotate(45deg);
+	transform-origin: 50% 50%;
+	animation: gs-wiggle 0.9s ease-in-out infinite;
+}
+
+@keyframes gs-wiggle{
+	0%, 60%, 100% { rotate: 0deg; }
+	10% { rotate: -14deg; }
+	20% { rotate: 12deg; }
+	30% { rotate: -10deg; }
+	40% { rotate: 7deg; }
+	50% { rotate: -4deg; }
+}
