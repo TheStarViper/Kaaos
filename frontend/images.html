@@ -278,10 +278,19 @@
 								</div>
 							</div>
 						</div>
+						<div class="gs-editor" data-styles="hgradient vgradient radial conic">
+							<span class="field-label">Gradient Colors</span>
+							<div class="gs-track">
+								<div class="gs-bar"></div>
+							</div>
+							<label class="gs-check" data-styles="conic">
+								<input type="checkbox" id="gs-mirror" checked>
+								<span>Blend back to the first color (no hard edge)</span>
+							</label>
+							<p class="hint">Click bar to add a color. Drag to move, drag off to delete. Click to change.</p>
+						</div>
 						<div class="form-grid">
-							<div
-								data-styles="solid hgradient vgradient radial conic plasma tinted clouds topo checker"
-							>
+							<div data-styles="solid plasma tinted clouds topo checker">
 								<label
 									class="field-label"
 									id="img-color1-label"
@@ -294,9 +303,7 @@
 									value="#000000"
 								></color-picker-popover>
 							</div>
-							<div
-								data-styles="hgradient vgradient radial conic plasma clouds topo checker"
-							>
+							<div data-styles="plasma clouds topo checker">
 								<label
 									class="field-label"
 									id="img-color2-label"

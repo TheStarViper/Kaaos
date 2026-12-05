@@ -2,6 +2,7 @@ import {renderTopoPng} from "./topo.mjs";
 import {renderCheckerPng} from "./checker.mjs";
 import {renderNoisePng} from "./noise.mjs";
 import {renderBasicPng} from "./gradients.mjs";
+import { initGradientBarEditor } from "./gradient-bar.mjs";
 import {initFourPointEditor} from "./fourpoint.mjs";
 
 const $ = (id) => document.getElementById(id);
@@ -56,6 +57,7 @@ const fourPoint = initFourPointEditor({
 	widthInput: $("img-width"),
 	heightInput: $("img-height"),
 });
+const gradientBar = initGradientBarEditor({root: $("gs-editor")});
 
 const MIME = {
 	png: "image/png",
@@ -307,6 +309,8 @@ form.addEventListener("submit", async (events) => {
 				kind: style,
 				colors: [color1.value, color2.value],
 				points: fourPoint.getPoints(),
+				stops: gradientBar.getStops(),
+				mirror: gradientBar.getMirror(),
 			});
 			if (format === "png") {
 				bytes = png;
