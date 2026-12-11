@@ -90,7 +90,7 @@
 										<span>Checkerboard</span>
 									</label>
 									<label class="pill">
-										<input type="radio" name="style" value="polka" disabled />
+										<input type="radio" name="style" value="polka"/>
 										<span>Polka Dots</span>
 									</label>
 									<label class="pill">
@@ -298,8 +298,45 @@
 							</p>
 						</div>
 
+						<div class="form-grid" data-styles="polka">
+							<div>
+								<label class="field-label" for="polka-amount">
+									Amount:
+									<output id="polka-amount-out">30</output>
+								</label>
+								<input class="range"
+									id="polka-amount"
+									type="range"
+									min="1"
+									max="100"
+									value="30"
+								/>
+							</div>
+							<div>
+								<label class="field-label" for="polka-variance">
+									Size variance:
+									<output id="polka-variance-out">3</output>
+								</label>
+								<input
+									class="range"
+									id="polka-variance"
+									type="range"
+									min="0"
+									max="10"
+									value="3"
+									/>
+							</div>
+							<div>
+								<label class="gs-check">
+									<input type="checkbox" id="polka-overlap"/>
+									<span>Allow dots to overlap</span>
+								</label>
+							</div>
+						</div>
+						
 						<div class="form-grid">
-							<div data-styles="solid plasma tinted clouds topo checker">
+							<!-- COLOR 1 HYPERLINK -->
+							<div data-styles="solid plasma tinted clouds topo checker polka"> 
 								<label
 									class="field-label"
 									id="img-color1-label"
@@ -312,7 +349,8 @@
 									value="#000000"
 								></color-picker-popover>
 							</div>
-							<div data-styles="plasma clouds topo checker">
+							<!-- COLOR 2 HYPERLINK -->
+							<div data-styles="plasma clouds topo checker polka">
 								<label
 									class="field-label"
 									id="img-color2-label"
