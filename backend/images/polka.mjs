@@ -39,9 +39,39 @@ export async function renderPolkaPng({
                 let clear = true;
 
                 search: for (let j = cy-1; j<=cy+1;j++){
-                    
+                    if (j<0||j>=gh)continue;
+                    for (let i = cx -1; i<=cx+1;i++){
+                        if (i<0||i>=gw) continue;
+                        const bucket = grid[j*gw+i];
+                        if (!bucket) continue;
+                        for (const d of bucket){
+                            if (Math.hypot(x-d.x,y-d.y)<r+d.r){
+                                clear = false;
+                                break search;
+                            }
+                        }
+                    }
+                }
+                if (clear){
+                    const dot = {x,y,r};
+                    dots.push(dot);
+                    (grid[cy*gw+cx]||=[]).push(dot);
+                    break;
                 }
             }
         }
     }
+
+    return renderToPng(width,height,(ctx)=>{
+        ctx.fillStyle = background;
+        ctx.fillRect(0,0,width,height);
+
+        ctx.fillStyle = dotColor;
+        ctx.beginPath();
+        for (const {x,y,r} of dots){
+            ctx.moveTo(x+r,y);
+            ctx.arc(x,y,r,0,Math.PI*2);
+        }
+        ctx.fill();
+    });
 }
